@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Água Consciente - Pro Interativo</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family:'Segoe UI', Arial, sans-serif; background:#e0f7fa; color:#333; line-height:1.6; scroll-behavior:smooth; overflow-x:hidden;}
+
+    /* Parallax */
+    .parallax {position:relative; overflow:hidden; height:300px; margin-bottom:30px; border-radius:12px; background:#ccc; display:flex; align-items:center; justify-content:center;}
+    .parallax img {position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; transform:translateY(0); transition: transform 0.3s;}
+    .placeholder {width:100%; height:100%; background:#bbb; color:white; display:flex; align-items:center; justify-content:center; font-size:1.2rem; position:absolute; top:0; left:0;}
+
+    /* Header */
+    header {background:#0f9d58; color:white; padding:20px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+    header h1 {text-align:center; margin-bottom:10px; font-size:2rem;}
+    nav {display:flex; justify-content:center; gap:15px; flex-wrap:wrap;}
+    nav a {color:white; text-decoration:none; font-weight:bold; padding:5px 10px; border-radius:5px; transition:0.3s;}
+    nav a:hover {background:rgba(255,255,255,0.2);}
+
+    /* Seções */
+    section {max-width:900px; margin:20px auto; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); opacity:0; transform: translateY(30px); transition:1s; display:flex; flex-direction:column; align-items:center; text-align:center;}
+    section.visible {opacity:1; transform:translateY(0);}
+    section h2 {margin-bottom:10px;}
+    section p, section li {margin-bottom:8px; text-align:left;}
+    section ul {margin-left:20px; text-align:left;}
+
+    /* Cores */
+    #conscientizacao {background:#a0d8f1;}
+    #praticas {background:#b0e57c;}
+    #saneamento {background:#f8d26d;}
+    #prevencao {background:#f69aa2;}
+    #solicitacoes {background:#d0b0f0;}
+
+    /* Formulário */
+    form {display:flex; flex-direction:column; gap:10px; width:100%;}
+    form input, form textarea {padding:10px; border-radius:8px; border:1px solid #ccc; width:100%;}
+    form button {padding:10px; border:none; border-radius:8px; background:#0f9d58; color:white; font-weight:bold; cursor:pointer; transition:0.3s;}
+    form button:hover {background:#0d8a4a;}
+
+    /* Comentários */
+    .comment {border-top:1px solid #ddd; margin-top:10px; padding:10px; background:rgba(255,255,255,0.6); border-radius:8px; position:relative; transition:0.3s;}
+    .comment:hover {transform:scale(1.02);}
+    .like-btn {position:absolute; top:10px; right:10px; cursor:pointer; background:#0f9d58; color:white; border:none; border-radius:50%; width:25px; height:25px; display:flex; align-items:center; justify-content:center; font-weight:bold;}
+    .like-count {font-size:0.9rem; margin-left:5px;}
+
+    /* Footer */
+    footer {background:#0f9d58; color:white; text-align:center; padding:15px; margin-top:20px; border-radius:12px;}
+
+    /* Mobile */
+    @media(max-width:600px){
+      nav {flex-direction:column; align-items:center;}
+      .like-btn {width:20px; height:20px; font-size:0.8rem;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💧 Projeto Água Consciente</h1>
+  <nav>
+    <a href="#conscientizacao">Conscientização</a>
+    <a href="#praticas">Práticas</a>
+    <a href="#saneamento">Saneamento</a>
+    <a href="#prevencao">Prevenção</a>
+    <a href="#solicitacoes">Comentários</a>
+  </nav>
+</header>
+
+<!-- Conscientização -->
+<section id="conscientizacao">
+  <div class="parallax">
+    <div class="placeholder">Carregando imagem...</div>
+    <img src="img/img1.png" alt="Conscientização" 
+         onload="this.previousElementSibling.style.display='none';" 
+         onerror="this.src='https://via.placeholder.com/800x300?text=Imagem+não+encontrada'; this.previousElementSibling.style.display='none';">
+  </div>
+  <h2>💡 Conscientização sobre o uso racional da água</h2>
+  <p>Promovemos a conscientização sobre o uso racional da água potável, preservando este recurso essencial.</p>
+</section>
+
+<!-- Práticas -->
+<section id="praticas">
+  <div class="parallax">
+    <div class="placeholder">Carregando imagem...</div>
+    <img src="img/img2.png" alt="Práticas de economia" 
+         onload="this.previousElementSibling.style.display='none';" 
+         onerror="this.src='https://via.placeholder.com/800x300?text=Imagem+não+encontrada'; this.previousElementSibling.style.display='none';">
+  </div>
+  <h2>♻️ Práticas de reaproveitamento e economia</h2>
+  <ul>
+    <li>Reaproveitar água da lavagem de frutas e verduras para regar plantas.</li>
+    <li>Fechar a torneira ao escovar os dentes.</li>
+    <li>Tomar banhos mais curtos.</li>
+    <li>Usar balde ao invés de mangueira.</li>
+    <li>Instalar arejadores em torneiras.</li>
+  </ul>
+</section>
+
+<!-- Saneamento -->
+<section id="saneamento">
+  <div class="parallax">
+    <div class="placeholder">Carregando imagem...</div>
+    <img src="img/img3.png" alt="Saneamento básico" 
+         onload="this.previousElementSibling.style.display='none';" 
+         onerror="this.src='https://via.placeholder.com/800x300?text=Imagem+não+encontrada'; this.previousElementSibling.style.display='none';">
+  </div>
+  <h2>🚰 Cuidados com saneamento básico e higiene doméstica</h2>
+  <ul>
+    <li>Limpar regularmente caixas d’água.</li>
+    <li>Evitar acúmulo de água parada.</li>
+    <li>Garantir escoamento correto do esgoto.</li>
+    <li>Manter higiene pessoal e ambiental.</li>
+  </ul>
+</section>
+
+<!-- Prevenção -->
+<section id="prevencao">
+  <div class="parallax">
+    <div class="placeholder">Carregando imagem...</div>
+    <img src="img/img4.png" alt="Prevenção de doenças" 
+         onload="this.previousElementSibling.style.display='none';" 
+         onerror="this.src='https://via.placeholder.com/800x300?text=Imagem+não+encontrada'; this.previousElementSibling.style.display='none';">
+  </div>
+  <h2>🛡️ Redução de desperdício e prevenção de doenças</h2>
+  <ul>
+    <li>Evitar desperdício de água.</li>
+    <li>Tratar a água quando houver dúvida sobre potabilidade.</li>
+    <li>Participar de campanhas ambientais.</li>
+  </ul>
+</section>
+
+<!-- Comentários -->
+<section id="solicitacoes">
+  <h2>💬 Deixe seu comentário</h2>
+  <form id="commentForm">
+    <input type="text" id="name" placeholder="Nome" required>
+    <input type="email" id="email" placeholder="E-mail">
+    <textarea id="comment" placeholder="Comentário" rows="4" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <div id="commentsList"></div>
+</section>
+
+<footer>
+  &copy; 2025 Projeto Água Consciente - Uso racional da água em São Miguel do Oeste
+</footer>
+
+<script>
+  // Parallax
+  const parallaxImgs = document.querySelectorAll('.parallax img');
+  window.addEventListener('scroll', () => {
+    parallaxImgs.forEach(img => {
+      const rect = img.parentElement.getBoundingClientRect();
+      const offset = rect.top * 0.3;
+      img.style.transform = `translateY(${offset}px)`;
+    });
+  });
+
+  // Animação seções
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, {threshold:0.2});
+  sections.forEach(sec => observer.observe(sec));
+
+  // Comentários
+  function loadComments() {
+    const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+    const commentsList = document.getElementById('commentsList');
+    commentsList.innerHTML = '';
+    comments.forEach((c,i) => {
+      const div = document.createElement('div');
+      div.classList.add('comment');
+      div.innerHTML = `<p><strong>${c.name}</strong> (${c.email||'sem e-mail'})</p>
+        <p>${c.comment}</p>
+        <button class="like-btn" data-index="${i}">👍 <span class="like-count">${c.likes||0}</span></button>`;
+      commentsList.appendChild(div);
+    });
+    document.querySelectorAll('.like-btn').forEach(btn=>{
+      btn.addEventListener('click', function(){
+        const index = this.getAttribute('data-index');
+        comments[index].likes = (comments[index].likes || 0) + 1;
+        localStorage.setItem('comments', JSON.stringify(comments));
+        loadComments();
+      });
+    });
+  }
+
+  document.getElementById('commentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+    if(name && comment){
+      const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+      comments.push({name,email,comment,likes:0});
+      localStorage.setItem('comments', JSON.stringify(comments));
+      this.reset();
+      loadComments();
+      alert('Comentário enviado!');
+    }
+  });
+
+  loadComments();
+</script>
+
+</body>
+</html>
